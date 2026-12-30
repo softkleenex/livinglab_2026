@@ -56,3 +56,11 @@ Supabase DB 스키마가 변경될 경우 백엔드 배포 전(또는 시작 시
 2.  로컬 테스트 후 생성된 마이그레이션 스크립트 커밋.
 3.  Render 배포 시 Start Command에 자동 적용 스크립트 포함 권장:
     *   `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+## 4. 서비스 재가동 절차
+현재 중지 상태는 [CURRENT_STATE.md](./CURRENT_STATE.md)를 참고하세요. DB를 먼저 켜야 합니다.
+1.  Supabase 대시보드에서 프로젝트를 재개(Resume)합니다. (기한: 2027-07-09)
+2.  재개 직후 Database Settings에서 DB 비밀번호를 재설정합니다.
+3.  Render `mdga-api`의 `DATABASE_URL`을 새 연결 문자열로 변경합니다.
+4.  Render에서 **Resume service**를 누르고 최신 커밋이 배포되었는지 확인합니다.
+5.  `/health` 응답의 `database` 값이 `connected`인지 확인합니다. DB 접속에 실패해도 서버는 기동하고 `status`는 `ok`이므로 반드시 `database` 값을 봐야 합니다.

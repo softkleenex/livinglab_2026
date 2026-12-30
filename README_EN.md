@@ -181,6 +181,8 @@ To ensure maximum performance for the Living Lab competition, the initial protot
 
 ## 🏗️ System Architecture
 
+> **Service status (2026-12-30)**: The project has ended, so the backend (Render) and database (Supabase) are paused. The setup below describes the system as it ran in production; see [Current State](./docs/03_Infrastructure/infrastructure/CURRENT_STATE.md) (Korean) for details.
+
 MDGA's live deployment runs seamlessly on a fully managed PaaS infrastructure: **FastAPI ➔ Render.com / React ➔ Cloudflare Pages / Database ➔ Supabase / Storage ➔ Google Drive API / AI ➔ Google Gemini Pro**.
 
 ```mermaid

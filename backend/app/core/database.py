@@ -10,9 +10,13 @@ from sqlalchemy import (
     ForeignKey,
     UniqueConstraint,
 )
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, backref
 from datetime import datetime, timezone
+import logging
 from app.core.config import settings
+
+logger = logging.getLogger("mdga_enterprise")
 
 SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL
 
@@ -251,7 +255,11 @@ class DataAPIKey(Base):
     user = relationship("User", backref="api_keys")
 
 
-Base.metadata.create_all(bind=engine)
+# DB 장애(예: Supabase 일시정지)가 서버 기동 자체를 막지 않도록 한다.
+try:
+    Base.metadata.create_all(bind=engine)
+except OperationalError as e:
+    logger.critical("Database unavailable at startup; tables not verified: %s", e.orig)
 
 
 def get_db():

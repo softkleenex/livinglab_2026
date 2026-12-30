@@ -181,6 +181,8 @@
 
 ## 🏗️ 시스템 아키텍처 (System Architecture)
 
+> **운영 상태 (2026-12-30)**: 프로젝트 종료로 백엔드(Render)와 DB(Supabase)는 중지되어 있습니다. 아래는 운영 당시의 구성이며, 상세 내용은 [인프라 현황](./docs/03_Infrastructure/infrastructure/CURRENT_STATE.md)을 참고하세요.
+
 MDGA는 로컬뿐만 아니라 **실제 배포 완료된 서버 환경(FastAPI ➔ Render.com / React ➔ Cloudflare Pages / DB ➔ Supabase)**에서 실시간으로 Google Drive API와 Gemini API를 통합 운용하고 있습니다.
 
 ```mermaid

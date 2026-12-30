@@ -2,6 +2,24 @@
 
 본 문서는 MDGA 프로젝트가 현재 의존하고 운영되고 있는 라이브 환경의 인프라스트럭처 컴포넌트를 상세히 기술합니다.
 
+## 0. 운영 상태 (2026-12-30 기준)
+
+프로젝트 종료에 따라 백엔드와 DB는 중지된 상태입니다. 아래 1~5절은 운영 당시의 구성입니다.
+
+| 구성 요소 | 상태 | 비고 |
+|---|---|---|
+| Frontend (Cloudflare Pages) | 접속 가능 | API를 사용하는 기능은 동작하지 않음 |
+| Backend (Render `mdga-api`) | 중지 (Suspended) | 2026-12-30 수동 중지, 요청 시 503 반환 |
+| Database (Supabase) | 일시정지 (Paused) | 대시보드 재개 기한 2027-07-09, 이후에는 데이터 다운로드만 가능 |
+
+재가동 절차는 [배포 가이드 4절](./DEPLOYMENT_GUIDE.md#4-서비스-재가동-절차)을 참고하세요.
+
+### 작업 기록: 2026-12-30 - Render 서버 종료 알림 해결
+*   **요약:** 반복되던 `Exited with status 1` 알림의 원인을 확인하고 서비스를 중지.
+*   **내용:** Supabase가 일시정지되어 DB 접속이 실패했고, import 시점의 `create_all()` 예외로 서버 프로세스가 종료됨. `backend/app/core/database.py`에서 접속 실패(`OperationalError`)를 로그로 남기고 기동을 계속하도록 수정.
+*   **결과:** DB가 없는 환경에서 수정 전 exit 1, 수정 후 정상 기동 및 `/health` 200 (`"database": "disconnected"`) 확인. 이 수정은 Render에 아직 배포되지 않음.
+*   **이슈:** DB가 필요한 API는 Supabase를 재개해야 동작함. 테스트 `test_get_object_with_data_entries`는 수정 전후 동일하게 실패(원인 미조사).
+
 ## 1. Frontend: Cloudflare Pages
 *   **유형:** Global Edge CDN & Static Site Hosting
 *   **배포 단위:** `dist/` (Vite Build Output)
