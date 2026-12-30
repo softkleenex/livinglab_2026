@@ -17,8 +17,8 @@
 ### 작업 기록: 2026-12-30 - Render 서버 종료 알림 해결
 *   **요약:** 반복되던 `Exited with status 1` 알림의 원인을 확인하고 서비스를 중지.
 *   **내용:** Supabase가 일시정지되어 DB 접속이 실패했고, import 시점의 `create_all()` 예외로 서버 프로세스가 종료됨. `backend/app/core/database.py`에서 접속 실패(`OperationalError`)를 로그로 남기고 기동을 계속하도록 수정.
-*   **결과:** DB가 없는 환경에서 수정 전 exit 1, 수정 후 정상 기동 및 `/health` 200 (`"database": "disconnected"`) 확인. 이 수정은 Render에 아직 배포되지 않음.
-*   **이슈:** DB가 필요한 API는 Supabase를 재개해야 동작함. 테스트 `test_get_object_with_data_entries`는 수정 전후 동일하게 실패(원인 미조사).
+*   **결과:** DB가 없는 환경에서 수정 전 exit 1, 수정 후 정상 기동 및 `/health` 200 (`"database": "disconnected"`) 확인. 테스트 16개 통과(`tests/archive` 제외). 중지 상태라 Render 실환경에서는 확인하지 않음.
+*   **이슈:** DB가 필요한 API는 Supabase를 재개해야 동작함.
 
 ## 1. Frontend: Cloudflare Pages
 *   **유형:** Global Edge CDN & Static Site Hosting

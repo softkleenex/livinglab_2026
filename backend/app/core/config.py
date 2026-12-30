@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     ENV: str = "production"
 
     # Database
-    DATABASE_URL: str = "postgresql://postgres.nwtnczpvczppajomtbiy:Xhdtls12!%40%23@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres"
+    DATABASE_URL: str = "sqlite:///./test.db"  # 운영 DB 주소는 환경 변수로만 주입한다
 
     # Google OAuth
     GOOGLE_OAUTH_CLIENT_ID: str = ""

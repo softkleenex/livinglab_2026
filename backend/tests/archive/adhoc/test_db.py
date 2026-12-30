@@ -1,6 +1,8 @@
+import os
+
 from sqlalchemy import create_engine, text
 
-DB_URL = "postgresql://postgres.nwtnczpvczppajomtbiy:Xhdtls12!%40%23@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres"
+DB_URL = os.environ["DATABASE_URL"]
 
 engine = create_engine(DB_URL, pool_pre_ping=True)
 with engine.connect() as conn:
